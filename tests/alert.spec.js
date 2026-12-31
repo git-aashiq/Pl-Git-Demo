@@ -265,15 +265,12 @@ test('popup', async ({ page }) => {
   // await page.waitForTimeout(3000);
 });
 
+
+
 test('confirm alert', async ({ page }) => {
   await page.goto("https://demoqa.com/alerts");
-
-  page.on('dialog', async popup => {
-    await page.waitForTimeout(3000);
-  });
-
-  test('confirm alert', async ({ page }) => {
     page.on('dialog', async popup => {
+      await page.waitForTimeout(3000);
       // await popup.dismiss();
       await popup.accept();
 
@@ -284,8 +281,7 @@ test('confirm alert', async ({ page }) => {
       console.log(type);
     });
     await page.locator('[id="confirmButton"]').click();
-    await page.waitForTimeout(3000);
-  });
+    //await page.waitForTimeout(3000);
 });
 
 test('prompt', async ({ page }) => {
@@ -308,7 +304,7 @@ test('prompt', async ({ page }) => {
       });
 
       await page.locator('[id="promtButton"]').click();
-      await page.waitForTimeout(3000);
+      //await page.waitForTimeout(3000);
     });
   });
 });
@@ -350,12 +346,7 @@ test('all type alert', async ({ page }) => {
   });
 });
 
-test('general', async ({ page }) => {
-  await page.goto("https://www.flipkart.com/");
 
-  test('all type alert', async ({ page }) => {
-  });
-});
 
 test('general', async ({ page }) => {
   await page.goto("https://www.flipkart.com/");
@@ -377,9 +368,8 @@ test('makemytripe', async ({ page }) => {
     await page.locator('[class="commonModal__close"]').click();
   }
   catch {
-    test('general', async ({ page }) => {
+    
       await page.locator('.b3wTlE').click();
-    });
   }
   await page.waitForTimeout(3000);
 });
