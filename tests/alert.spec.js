@@ -381,6 +381,6 @@ test('makemytrip', async ({ page }) => {
     await page.locator('[class="commonModal__close"]').click();
   }
   catch {
-    console.log("Popup is not displayed");
+    console.log("PopUp is not displayed");
   }
 });
